@@ -1,0 +1,112 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Architecture at a glance">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="visitor" value="Visitor - web browser" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=50;fontFamily=Inter;fillColor=#f8b296;strokeColor=#bb7287;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="127.5" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="app.py - Streamlit script" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="267" y="440" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="layout" value="utils/layout.py - Streamlit sidebar and sections" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="267" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="loader" value="utils/data_loader.py - pandas CSV loader and checks" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="174" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="analytics" value="utils/analytics.py - pandas filters, KPIs, rolling median" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="274" y="640" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="plots" value="utils/plots.py - Plotly figures" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="494" y="640" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="csv" value="assets/data/platform-traffic.csv - synthetic daily rows" style="whiteSpace=wrap;html=1;fontSize=12;shape=document;boundedLbl=1;fontFamily=Inter;fillColor=#bb7287;strokeColor=#bb7287;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="215" y="840" width="264" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gen" value="scripts/synthesize_data.py - NumPy and pandas generator" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="347.5" y="40" width="219" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="writes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6667;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="gen" target="csv">
+          <mxGeometry relative="1" as="geometry" x="-0.052">
+            <Array as="points">
+              <mxPoint x="457" y="112" />
+              <mxPoint x="684" y="112" />
+              <mxPoint x="684" y="828" />
+              <mxPoint x="391.009" y="828" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="loads once through" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.25;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="app" target="loader">
+          <mxGeometry relative="1" as="geometry" x="0.706">
+            <Array as="points">
+              <mxPoint x="307" y="546" />
+              <mxPoint x="127" y="546" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="reads and validates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3333;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="loader" target="csv">
+          <mxGeometry relative="1" as="geometry" x="-0.854">
+            <Array as="points">
+              <mxPoint x="127" y="746" />
+              <mxPoint x="302.991" y="746" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="changes filters in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.3333;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="visitor" target="layout">
+          <mxGeometry relative="1" as="geometry" x="-0.771">
+            <Array as="points">
+              <mxPoint x="207.5" y="158" />
+              <mxPoint x="320.328" y="158" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="returns Filters to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.6667;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="layout" target="app">
+          <mxGeometry relative="1" as="geometry" x="0.436">
+            <Array as="points">
+              <mxPoint x="373.672" y="346" />
+              <mxPoint x="347" y="346" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="filters and summarises&lt;br&gt;with" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="app" target="analytics">
+          <mxGeometry relative="1" as="geometry" x="0.442">
+            <Array as="points">
+              <mxPoint x="347" y="558" />
+              <mxPoint x="354" y="558" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="asks for figures from" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="app" target="plots">
+          <mxGeometry relative="1" as="geometry" x="0.786">
+            <Array as="points">
+              <mxPoint x="387" y="570" />
+              <mxPoint x="574" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="returns figures to" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6667;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="plots" target="layout">
+          <mxGeometry relative="1" as="geometry" x="0.003">
+            <Array as="points">
+              <mxPoint x="574" y="724" />
+              <mxPoint x="696" y="724" />
+              <mxPoint x="696" y="216" />
+              <mxPoint x="373.672" y="216" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="renders page for" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.3333;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="layout" target="visitor">
+          <mxGeometry relative="1" as="geometry" x="0.398">
+            <Array as="points">
+              <mxPoint x="320.328" y="324" />
+              <mxPoint x="708" y="324" />
+              <mxPoint x="708" y="16" />
+              <mxPoint x="207.5" y="16" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

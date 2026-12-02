@@ -1,6 +1,6 @@
 # Page views explorer - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 8a9bd36d4*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -23,27 +23,9 @@ history records the assistant as a co-author on the commit that rebuilt the page
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    visitor["Visitor - web browser"]
-    app["app.py - Streamlit script"]
-    layout["utils/layout.py - Streamlit sidebar and sections"]
-    loader["utils/data_loader.py - pandas CSV loader and checks"]
-    analytics["utils/analytics.py - pandas filters, KPIs, rolling median"]
-    plots["utils/plots.py - Plotly figures"]
-    csv["assets/data/platform-traffic.csv - synthetic daily rows"]
-    gen["scripts/synthesize_data.py - NumPy and pandas generator"]
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
 
-    gen -->|writes| csv
-    app -->|loads once through| loader
-    loader -->|reads and validates| csv
-    visitor -->|changes filters in| layout
-    layout -->|returns Filters to| app
-    app -->|filters and summarises with| analytics
-    app -->|asks for figures from| plots
-    plots -->|returns figures to| layout
-    layout -->|renders page for| visitor
-```
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 - Read path: the CSV is loaded once and cached; every filter change recomputes from that frame.
 - Write path: only `scripts/synthesize_data.py` writes data, and it is run by hand.
