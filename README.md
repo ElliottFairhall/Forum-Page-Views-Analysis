@@ -3,6 +3,7 @@
 > Architecture and design rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://forum-page-views-analysis-emvvecqlx4bugfulrp8rw5.streamlit.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Explore daily page views for a web platform across countries and devices. Built with Streamlit, pandas, SciPy and
